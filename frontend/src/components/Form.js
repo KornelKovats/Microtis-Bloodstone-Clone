@@ -58,23 +58,22 @@ function Form({ formType }) {
       .catch(err => console.log(err));
   };
 
-  const registerUser =  () => {
+  const registerUser =  async () => {
     const registData = {
         username: username,
         password: password,
-        kingdomname: kingdomName
+        kingdomname: kingdomName.length === 0 ? username : kingdomName,
       };
-      fetch(`${path}/register/`, {
+      let res = await fetch(`${path}/register/`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json'
         },
         body: JSON.stringify(registData),
-      })
-      .then((result)=> result.json())
-      .then((result)=>{console.log('json', result)});
-      
+      });
+      let responseData = await res.json();
+      responseData.message ? setErrorMessage(responseData.message) : history.push('/login');
   };
 
   const handleSubmit =  (e) => {
