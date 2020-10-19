@@ -80,14 +80,18 @@ function Form({ formType }) {
 
   const handleSubmit = e => {
     e.preventDefault();
-    if (!username || !password) {
-      setErrorMessage('All the input fields are required');
-      return null;
-    }
     if (formType === 'login') {
+      if (!username || !password) {
+        setErrorMessage('All the input fields are required');
+        return null;
+      }
       loginUser();
     }
     if (formType === 'register') {
+      if (!username || !password) {
+        setErrorMessage('Username and password are required');
+        return null;
+      }
       registerUser();
     }
   };
