@@ -123,27 +123,23 @@ describe('GET request on /api/kingdom/resource', () => {
   });
 });
 
-test('update resource controller test: missing kingdomId', async () => {
-  let requestMock = { body: { userId: 2}};
-  
-  let errorInfo = await resourceController.updateResources(requestMock);
-  expect(errorInfo).toEqual({status: 500, error: 'Wrong Query'});
-});
+describe('update resources middleware test', () => {
 
-test('update resource service test: not valid kingdomId', async () => {
-  let spy = jest.spyOn(resourceRepo, 'updateResources');
-  spy.mockReturnValue({results: [], fields: 'sheeps'});
-  let requestMock = { body: { kingdomId: 56}};
+  test('update resource service test: not valid kingdomId', async () => {
+    let spy = jest.spyOn(resourceRepo, 'updateResources');
+    spy.mockReturnValue({results: [], fields: 'sheeps'});
+    let requestMock = { body: { kingdomId: 56}};
 
-  let info = await resourceController.updateResources(requestMock);
-  expect(info).toEqual({results: [], fields: 'sheeps'});
-});
+    let info = await resourceController.updateResources(requestMock);
+    expect(info).toEqual({results: [], fields: 'sheeps'});
+  });
 
-test('update resource service test: correct kingdomId', async () => {
-  let spy = jest.spyOn(resourceRepo, 'updateResources');
-  spy.mockReturnValue({results: [], fields: 'sheeps'});
-  let requestMock = { body: { kingdomId: 1}};
+  test('update resource service test: correct kingdomId', async () => {
+    let spy = jest.spyOn(resourceRepo, 'updateResources');
+    spy.mockReturnValue({results: [], fields: 'sheeps'});
+    let requestMock = { body: { kingdomId: 1}};
 
-  let info = await resourceController.updateResources(requestMock);
-  expect(info).toEqual({results: [], fields: 'sheeps'});
+    let info = await resourceController.updateResources(requestMock);
+    expect(info).toEqual({results: [], fields: 'sheeps'});
+  });
 });

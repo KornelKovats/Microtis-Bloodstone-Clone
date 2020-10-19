@@ -14,7 +14,7 @@ export const resourceService = {
   },
 
   async updateResources(kingdomId) {
-      return await resourceRepo.updateResources(kingdomId);
+    return await resourceRepo.updateResources(kingdomId);
   }
 
 }
