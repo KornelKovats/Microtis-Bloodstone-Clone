@@ -1,4 +1,4 @@
-import React from 'react'
+import React from 'react';
 import '../styles/Form.css';
 import { useState } from 'react';
 import { useHistory } from 'react-router-dom';
@@ -58,25 +58,27 @@ function Form({ formType }) {
       .catch(err => console.log(err));
   };
 
-  const registerUser =  async () => {
+  const registerUser = async () => {
     const registData = {
-        username: username,
-        password: password,
-        kingdomname: kingdomName.length === 0 ? username : kingdomName,
-      };
-      let res = await fetch(`${path}/register/`, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-        },
-        body: JSON.stringify(registData),
-      });
-      let responseData = await res.json();
-      responseData.message ? setErrorMessage(responseData.message) : history.push('/login');
+      username: username,
+      password: password,
+      kingdomname: kingdomName.length === 0 ? username : kingdomName,
+    };
+    let res = await fetch(`${path}/register/`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(registData),
+    });
+    let responseData = await res.json();
+    responseData.message
+      ? setErrorMessage(responseData.message)
+      : history.push('/login');
   };
 
-  const handleSubmit =  (e) => {
+  const handleSubmit = e => {
     e.preventDefault();
     if (!username || !password) {
       setErrorMessage('All the input fields are required');
@@ -86,7 +88,7 @@ function Form({ formType }) {
       loginUser();
     }
     if (formType === 'register') {
-     registerUser();
+      registerUser();
     }
   };
 
@@ -97,37 +99,45 @@ function Form({ formType }) {
     borderBottom: '2px solid rgb(221,67,48)',
   };
   return (
-    <div>   
+    <div>
       <form onSubmit={handleSubmit} className="user-form">
-        <input 
-          type="text" 
+        <input
+          type="text"
           id="username-input"
-          value={username} 
-          placeholder="Username" 
-          onChange={onUsernameChange} />
-        <input 
-          type="password" 
+          value={username}
+          placeholder="Username"
+          onChange={onUsernameChange}
+        />
+        <input
+          type="password"
           id="password-input"
-          value={password} 
-          placeholder="Password" 
-          onChange={onPasswordChange} 
+          value={password}
+          placeholder="Password"
+          onChange={onPasswordChange}
           style={errorMessage ? errorStyle : null}
+        />
+        {errorMessage && (
+          <div className="error-message">
+            <p>{errorMessage}</p>
+            <i className="fas fa-exclamation-triangle"></i>
+          </div>
+        )}
+        {formType === 'register' ? (
+          <input
+            type="text"
+            id="kingdom-input"
+            value={kingdomName}
+            placeholder="Kingdom name"
+            onChange={onKingdomNameChange}
+            style={kingdomInputStyle}
           />
-        {errorMessage && <div className="error-message"><p>{errorMessage}</p><i className="fas fa-exclamation-triangle"></i></div>}
-        {formType === "register" ? 
-        <input 
-          type="text" 
-          id="kingdom-input"
-          value={kingdomName}
-          placeholder="Kingdom name"
-          onChange={onKingdomNameChange}
-          style={kingdomInputStyle}
-          /> : null
-          }
-        <button type="submit">{formType === "register" ? "SIGN UP" : "LOG IN"}</button>
+        ) : null}
+        <button type="submit">
+          {formType === 'register' ? 'SIGN UP' : 'LOG IN'}
+        </button>
       </form>
     </div>
-  )
+  );
 }
 
 export default Form;
