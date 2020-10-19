@@ -3,36 +3,34 @@ import '../styles/Form.css';
 import { useState } from 'react';
 import { useHistory } from 'react-router-dom';
 
-
-function Form({formType}) {
-  
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [errorMessage, setErrorMessage] = useState("");
-  const [kingdomName, setKingdomName] = useState("");
+function Form({ formType }) {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
+  const [kingdomName, setKingdomName] = useState('');
   const history = useHistory();
   const path = process.env.REACT_APP_API_PATH;
 
-  const onUsernameChange = (e) => {
+  const onUsernameChange = e => {
     if (errorMessage) {
-      setErrorMessage("");
+      setErrorMessage('');
     }
     setUsername(e.target.value);
   };
 
-  const onPasswordChange = (e) => {
+  const onPasswordChange = e => {
     if (errorMessage) {
-      setErrorMessage("");
+      setErrorMessage('');
     }
     setPassword(e.target.value);
   };
 
-  const onKingdomNameChange = (e) => {
+  const onKingdomNameChange = e => {
     if (errorMessage) {
-      setErrorMessage("");
+      setErrorMessage('');
     }
     setKingdomName(e.target.value);
-  }
+  };
 
   const loginUser = () => {
     const loginData = {
@@ -42,47 +40,60 @@ function Form({formType}) {
     fetch(`${path}/login/`, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json', 
-      }, 
+        'Content-Type': 'application/json',
+      },
       body: JSON.stringify(loginData),
     })
-    .then((result) => result.json())
-    .then((result) => {
-      if(!result.token) {
-        setErrorMessage(result.message);
-        return null;
-      }
-      window.localStorage.token = result.token;
-      setPassword("");
-      setUsername("");
-      history.push('/main');
-    })
-    .catch((err) => console.log(err));
+      .then(result => result.json())
+      .then(result => {
+        if (!result.token) {
+          setErrorMessage(result.message);
+          return null;
+        }
+        window.localStorage.token = result.token;
+        setPassword('');
+        setUsername('');
+        history.push('/main');
+      })
+      .catch(err => console.log(err));
   };
 
-  const registerUser = () => {
-    console.log("Placeholder for registration function")
+  const registerUser = async () => {
+    const registData = {
+        username: username,
+        password: password,
+        kingdomname: kingdomName,
+      };
+      let resp = await fetch(`${path}/register/`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(registData),
+      });
+      let jsonData = await resp.json();
+
   };
 
-  const handleSubmit = (e) =>{
+  const handleSubmit = e => {
     e.preventDefault();
     if (!username || !password) {
       setErrorMessage('All the input fields are required');
       return null;
-    } 
-    if (formType === "login") {
+    }
+    if (formType === 'login') {
       loginUser();
     }
-    if (formType === "register") {
+    if (formType === 'register') {
       registerUser();
     }
   };
 
   const kingdomInputStyle = {
-    borderBottom: "2px solid rgb(14,155,141)",
+    borderBottom: '2px solid rgb(14,155,141)',
   };
   const errorStyle = {
-    borderBottom: "2px solid rgb(221,67,48)",
+    borderBottom: '2px solid rgb(221,67,48)',
   };
   return (
     <div>
