@@ -58,24 +58,26 @@ function Form({ formType }) {
       .catch(err => console.log(err));
   };
 
-  const registerUser = async () => {
+  const registerUser =  () => {
     const registData = {
         username: username,
         password: password,
-        kingdomname: kingdomName,
+        kingdomname: kingdomName
       };
-      let resp = await fetch(`${path}/register/`, {
+      fetch(`${path}/register/`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
         },
         body: JSON.stringify(registData),
-      });
-      let jsonData = await resp.json();
-
+      })
+      .then((result)=> result.json())
+      .then((result)=>{console.log('json', result)});
+      
   };
 
-  const handleSubmit = e => {
+  const handleSubmit =  (e) => {
     e.preventDefault();
     if (!username || !password) {
       setErrorMessage('All the input fields are required');
@@ -85,7 +87,7 @@ function Form({ formType }) {
       loginUser();
     }
     if (formType === 'register') {
-      registerUser();
+     registerUser();
     }
   };
 
@@ -96,7 +98,7 @@ function Form({ formType }) {
     borderBottom: '2px solid rgb(221,67,48)',
   };
   return (
-    <div>
+    <div>   
       <form onSubmit={handleSubmit} className="user-form">
         <input 
           type="text" 
