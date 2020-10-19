@@ -22,4 +22,4 @@
 ((((do these 3 steps[above] until you got successfully rebased)))) ---->>> these numbers based on commits
     
 - after you got the successfull message you can force push everything
-    :$ git push --force origin <your_branchname>
+    :$ git push --force origin <your_branchname></your_branchname>
