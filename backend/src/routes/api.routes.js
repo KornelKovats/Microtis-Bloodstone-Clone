@@ -17,4 +17,6 @@ router.use(authHandler);
 router.get('/kingdom/buildings/:kingdomId', buildingsController.get);
 router.get('/kingdom/resource/:kingdomId', resourceController.get);
 
+router.post('/kingdom/resource/:kingdomId', resourceController.get);
+
 export default router;
