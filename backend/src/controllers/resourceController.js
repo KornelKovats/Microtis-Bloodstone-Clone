@@ -12,8 +12,8 @@ export const resourceController = {
     }
   },
 
-  async updateResources(req, res) {
-    const { kingdomId } = req.params;
+  async updateResources(kingdomId) {
+    //const { kingdomId } = req.params;
     return await resourceService.updateResources(kingdomId);
   },
 

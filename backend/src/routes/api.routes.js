@@ -4,7 +4,7 @@ import { helloController, loginController, buildingsController, registerControll
 import authHandler from '../middlewares/authorization-handler';
 import updateResources from '../middlewares/update-resources';
 
-const router = express.Router();
+const router = express.Router({mergeParams: true});
 
 router.use(cors());
 router.use(express.json());
@@ -12,11 +12,12 @@ router.use(updateResources);
 
 router.get('/hello', helloController.get);
 router.post('/login', loginController.post);
+router.post('/login/:id', loginController.post);
+router.get('/kingdom/buildings/:kingdomId', buildingsController.get);
 router.post('/register', registerController.post);
 router.use(authHandler);
 router.get('/kingdom/buildings/:kingdomId', buildingsController.get);
 router.get('/kingdom/resource/:kingdomId', resourceController.get);
 
-router.post('/kingdom/resource/:kingdomId', resourceController.get);
 
 export default router;
