@@ -1,13 +1,13 @@
-import { kingdomUpdateNameService } from '../services';
+import { kingdomService } from '../services';
 
-export const kingdomUpdateNameController = {
+export const kingdomController = {
   async put(req, res, next) {
     const { name } = req.body;
     const { kingdomId } = req.user;
     console.log('kingdomId', kingdomId);
     
     try {
-      const response = await kingdomUpdateNameService.kingdomnameUpdateMainService(
+      const response = await kingdomService.kingdomnameUpdateMainService(
         name,
         kingdomId
       );

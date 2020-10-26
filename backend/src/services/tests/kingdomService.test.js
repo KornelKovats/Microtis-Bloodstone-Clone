@@ -1,4 +1,4 @@
-import { kingdomUpdateNameService } from '../kingdomUpdateNameService';
+import { kingdomService } from '../kingdomService';
 import { kingdomRepo } from '../../repositories';
 import { buildingsRepo } from '../../repositories';
 import { resourceRepo } from '../../repositories';
@@ -59,7 +59,7 @@ const troopsDB = [
 ];
 test('missing name', () => {
   expect(() => {
-    kingdomUpdateNameService.emptyNameValidator(undefined);
+    kingdomService.emptyNameValidator(undefined);
   }).toThrow({
     message: 'Name is required.',
   });
@@ -77,7 +77,7 @@ test('select kingdom informations', async () => {
     spyResources.mockReturnValue({ results: resourcesDB, fields: 'somedata' });
     let spyTroops = jest.spyOn(troopsRepo, 'getTroops');
     spyTroops.mockReturnValue({ results: troopsDB, fields: 'somedata' });
-    let result = await kingdomUpdateNameService.selectKingdomInformations('futys');
+    let result = await kingdomService.selectKingdomInformations('futys');
   expect(result).toEqual({
         "id": 1,
         "name": "futys",

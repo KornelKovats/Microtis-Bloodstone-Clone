@@ -3,7 +3,7 @@ import { resourceRepo } from '../repositories';
 import { troopsRepo } from '../repositories';
 import { kingdomRepo } from '../repositories';
 
-export const kingdomUpdateNameService = {
+export const kingdomService = {
   emptyNameValidator(kingdomname) {
       console.log('something');
       
