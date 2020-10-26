@@ -23,6 +23,8 @@ function App() {
           <Route exact path="/login" component={Login} />
           <Route exact path="/register" component={Register} />
           <Route exact path={['/', '/kingdom']}>
+          <Route exact path="/settings" component={Settings} />
+          <Route path="/main">
             <h1>HomePage</h1>
           </Route>
           <Route path="/">
