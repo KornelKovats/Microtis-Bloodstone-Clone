@@ -1,8 +1,5 @@
 import { kingdomService } from '../kingdomService';
-import { kingdomRepo } from '../../repositories';
-import { buildingsRepo } from '../../repositories';
-import { resourceRepo } from '../../repositories';
-import { troopsRepo } from '../../repositories';
+import { kingdomRepo, buildingsRepo, resourceRepo, troopsRepo } from '../../repositories';
 
 const kingdomDB = [
   {

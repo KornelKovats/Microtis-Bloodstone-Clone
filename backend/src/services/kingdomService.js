@@ -1,12 +1,7 @@
-import { buildingsRepo } from '../repositories';
-import { resourceRepo } from '../repositories';
-import { troopsRepo } from '../repositories';
-import { kingdomRepo } from '../repositories';
+import { buildingsRepo, resourceRepo, troopsRepo, kingdomRepo } from '../repositories';
 
 export const kingdomService = {
   emptyNameValidator(kingdomname) {
-      console.log('something');
-      
     if (kingdomname === undefined) {
       throw {
         message: 'Name is required.',
@@ -14,11 +9,11 @@ export const kingdomService = {
       };
     }
   },
-  async selectKingdomInformations(kingdom_id) {
-    const kingdomTable = await kingdomRepo.getKingdom(kingdom_id);
-    const buildingsWithKingdomId = await buildingsRepo.getBuildings(kingdom_id);
-    const resourceWithKingdomId = await resourceRepo.getResources(kingdom_id);
-    const troopsWithKingdomId = await troopsRepo.getTroops(kingdom_id);
+  async selectKingdomInformations(kingdomId) {
+    const kingdomTable = await kingdomRepo.getKingdom(kingdomId);
+    const buildingsWithKingdomId = await buildingsRepo.getBuildings(kingdomId);
+    const resourceWithKingdomId = await resourceRepo.getResources(kingdomId);
+    const troopsWithKingdomId = await troopsRepo.getTroops(kingdomId);
     return {
       id: kingdomTable.results[0].id,
       name: kingdomTable.results[0].kingdomname,
@@ -29,9 +24,9 @@ export const kingdomService = {
       location: kingdomTable.results[0].location,
     };
   },
-  async kingdomnameUpdateMainService(kingdomname, kingdom_id) {
+  async kingdomnameUpdateMainService(kingdomname, kingdomId) {
     this.emptyNameValidator(kingdomname);
-    await kingdomRepo.updateName(kingdomname, kingdom_id)
-    return await this.selectKingdomInformations(kingdom_id);
+    await kingdomRepo.updateName(kingdomname, kingdomId)
+    return await this.selectKingdomInformations(kingdomId);
   },
 };

@@ -2,11 +2,8 @@ import request from 'supertest';
 import app from '../../app';
 import jwt from 'jsonwebtoken';
 import config from '../../config';
-import { kingdomRepo } from '../../repositories';
-import { buildingsRepo } from '../../repositories';
-import { resourceRepo } from '../../repositories';
-import { troopsRepo } from '../../repositories';
 import { resourceService } from '../../services';
+import { kingdomRepo, buildingsRepo, resourceRepo, troopsRepo } from '../../repositories';
 
 const token = jwt.sign({id: 1, kingdomId: 1}, config.secret);
 
