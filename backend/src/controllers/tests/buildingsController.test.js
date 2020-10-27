@@ -88,7 +88,6 @@ describe('GET api/kingdom/buildings/:kindomId/buildingId', () => {
   });
 });
 
-<<<<<<< HEAD
 describe('POST /api/kingdom/buildings -> add new building tests', () => {
 
   it('missing type -> responds with error', done => {
@@ -187,9 +186,8 @@ describe('POST /api/kingdom/buildings -> add new building tests', () => {
       done();
     });
   });
-
 });
-=======
+
 describe('PUT api/kingdom/buildings/:kingdomId/:buildingId', () => {
   it('responds with a JSON object containing the updated building specified by the building id', done => {
     const spy = jest.spyOn(buildingsRepo, 'getBuildings');
@@ -218,4 +216,3 @@ describe('PUT api/kingdom/buildings/:kingdomId/:buildingId', () => {
       });
   });
 });
->>>>>>> ad1a72c... added integration test for upgradeBuilding controller
