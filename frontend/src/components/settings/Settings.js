@@ -1,19 +1,20 @@
-import React from 'react';
-import { useState } from 'react';
+import React, { useState } from 'react';
+
 import './Settings.css';
-import { fetchDataGeneral } from '../../utilities/generalFetch';
 import { useHistory } from 'react-router-dom';
+// eslint-disable-next-line import/named
+import { fetchDataGeneral } from '../../utilities/generalFetch';
 
 function Settings() {
   const [kingdomname, setKingdomName] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const history = useHistory();
 
-  const onKingdomNameChange = e => {
+  const onKingdomNameChange = (e) => {
     setKingdomName(e.target.value);
     setErrorMessage('');
   };
-  const handleSubmit = async e => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const endpoint = '/kingdom';
     const method = 'PUT';
@@ -21,7 +22,7 @@ function Settings() {
       name: kingdomname,
     };
     try {
-      let settingsData = await fetchDataGeneral(endpoint, method, fetchData);
+      const settingsData = await fetchDataGeneral(endpoint, method, fetchData);
       if (kingdomname.length >= 3) {
         console.log(settingsData);
         history.push('/main');
@@ -31,7 +32,6 @@ function Settings() {
     } catch (error) {
       setErrorMessage(error.message);
       console.log(error);
-      
     }
   };
   return (
@@ -48,7 +48,7 @@ function Settings() {
         {errorMessage && (
           <div className="error-message">
             <p>{errorMessage}</p>
-            <i className="fas fa-exclamation-triangle"></i>
+            <i className="fas fa-exclamation-triangle" />
           </div>
         )}
 
