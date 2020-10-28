@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 
 import './Settings.css';
 import { useHistory } from 'react-router-dom';
-// eslint-disable-next-line import/named
 import { fetchDataGeneral } from '../../utilities/generalFetch';
 
 function Settings() {
