@@ -29,7 +29,6 @@ function Settings() {
       console.log(error);
     }
   };
-  ƒ;
   return (
     <div className="settings-container">
       <form className="submit-container" onSubmit={handleSubmit}>
