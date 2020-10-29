@@ -20,13 +20,21 @@ function Settings() {
     const fetchData = {
       name: kingdomname,
     };
-    try {
-      const settingsData = await fetchDataGeneral(endpoint, method, fetchData);
-      console.log(settingsData);
-      history.push('/main');
-    } catch (error) {
-      setErrorMessage(error.message);
-      console.log(error);
+    if (kingdomname.length >= 3) {
+      try {
+        const settingsData = await fetchDataGeneral(
+          endpoint,
+          method,
+          fetchData,
+        );
+        console.log(settingsData);
+        history.push('/kingdom');
+      } catch (error) {
+        setErrorMessage(error.message);
+        console.log(error);
+      }
+    } else {
+      setErrorMessage('The kingdomname needs to be longer than 3 characters');
     }
   };
   return (
@@ -48,7 +56,7 @@ function Settings() {
         )}
 
         <button type="submit" className="submit-button">
-          UPDATE SETTINGS
+          UPDATE NAME
         </button>
       </form>
     </div>
