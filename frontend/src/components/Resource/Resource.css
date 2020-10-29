@@ -2,18 +2,12 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 4% 8%;
   color: rgb(53, 53, 53);
 }
 
-.resource-container p {
-  color: red;
-}
-
 .building {
-  width: 30%;
+  width: 25%;
   height: auto;
-  margin-right: 8%;
 }
 
 .resource-container .resource-amount {
@@ -22,18 +16,19 @@
 }
 
 .resource-container .resource-amount h2 {
-  font-size: 10vw;
-  margin: 0 2rem 0 0;
+  font-size: 1.7vw;
+  margin: 0 .8rem 0 0;
+  padding-bottom: 1px;
 }
 
 .icon {
-  width: 23%;
-  padding-top: 3%;
+  width: 18%;
+  padding-bottom: 5%;
 }
 
 .resource-container h3 {
   text-align: left;
-  font-size: 6vw;
+  font-size: 1.2vw;
   margin: 0;
 }
 
