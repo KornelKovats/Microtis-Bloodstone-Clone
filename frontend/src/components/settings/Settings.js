@@ -22,17 +22,14 @@ function Settings() {
     };
     try {
       const settingsData = await fetchDataGeneral(endpoint, method, fetchData);
-      if (kingdomname.length >= 3) {
-        console.log(settingsData);
-        history.push('/main');
-      } else {
-        setErrorMessage('Needs minimum 3 character for kingdomname');
-      }
+      console.log(settingsData);
+      history.push('/main');
     } catch (error) {
       setErrorMessage(error.message);
       console.log(error);
     }
   };
+  ƒ;
   return (
     <div className="settings-container">
       <form className="submit-container" onSubmit={handleSubmit}>
