@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 import './Settings.css';
 import { useHistory } from 'react-router-dom';
-import { fetchDataGeneral } from '../../utilities/generalFetch';
+import fetchDataGeneral from '../../utilities/generalFetch';
 
 function Settings() {
   const [kingdomname, setKingdomName] = useState('');
