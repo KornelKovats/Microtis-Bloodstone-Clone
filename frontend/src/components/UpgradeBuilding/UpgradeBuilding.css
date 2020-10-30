@@ -1,0 +1,38 @@
+.upgrade-button {
+  margin: 20px auto;
+  padding: 10px;
+  height: 100px;
+  display: grid;
+  grid-template-columns: 1fr 5fr;
+  width: 350px;
+  background-color: rgb(16,150,139);
+  color: white;
+  border-radius: 20px;
+  box-shadow: 0px 5px #999;
+}
+.upgrade-button:hover {
+  background-color:  rgb(13, 129, 120);
+}
+.upgrade-button:active {
+  box-shadow: 0px 3px #666;
+  transform: translateY(2px);
+}
+.upgrade-button * {
+  user-select: none;
+}
+.upgrade-icon {
+  max-height: 100%;
+}
+.upgrade-icon img {
+  max-height: 100px;
+}
+
+.upgrade-details {
+  justify-self: center;
+  align-self: center;
+  text-align: left;
+}
+
+.upgrade-details p {
+  margin: 3px;
+}

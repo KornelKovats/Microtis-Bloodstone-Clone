@@ -7,6 +7,7 @@ import '../styles/Main.css';
 import ResourcesContainer from '../components/ResourcesContainer/ResourcesContainer';
 import KingdomBuildings from '../components/kingdomBuildings/KingdomBuildings';
 import BuildingDetails from '../components/BuildingDetails/BuildingDetails';
+import ResourcesContainer from '../components/ResourcesContainer/ResourcesContainer';
 
 function Main(props) {
   const {

@@ -1,0 +1,114 @@
+import React from 'react';
+import { connect, useDispatch, useSelector } from 'react-redux';
+import PropTypes from 'prop-types';
+import upgradeBuildingAsync from '../../actions/upgradeBuildingActions';
+import { upgradeFailed } from '../../actions/errorActions';
+import './UpgradeBuilding.css';
+
+const upgradeIcon = require('../../assets/icons/upgrade.png');
+const coinIcon = require('../../assets/icons/coin.png');
+
+function UpgradeBuilding({ building }) {
+  console.log(building);
+  const {
+    finished_at ,
+    type,
+    id,
+    level,
+  } = building;
+
+  const resources = useSelector((state) => state.resources);
+  const rules = {
+    townhall: {
+      maxLevel: 10,
+      storageLimit: 20,
+      price: 200,
+      time: 60,
+      hp: 200,
+    },
+    farm: {
+      price: 100,
+      time: 60,
+      generation: 5,
+      hp: 100,
+    },
+    mine: {
+      price: 100,
+      time: 60,
+      generation: 5,
+      hp: 100,
+    },
+    academy: {
+      price: 100,
+      time: 60,
+      hp: 150,
+    },
+    troops: {
+      price: 25,
+      time: 30,
+      food: -5,
+      hp: 20,
+      attack: 10,
+      defense: 5,
+    },
+  };
+  const { price } = rules[type];
+  const { goldAmount } = resources;
+  const dispatch = useDispatch();
+  const time = new Date(rules[type].time * 1000).toISOString().substr(15, 4);
+  let errorMessage = '';
+
+  function handleClick(e) {
+    console.log(e.target);
+    errorMessage = '';
+    const previousUpgradeTime = new Date(finished_at).getTime();
+    const currentTime = new Date().getTime();
+    if (previousUpgradeTime > currentTime) {
+      errorMessage = 'Your previous upgrade hasn\'t finished yet.';
+      dispatch(upgradeFailed(errorMessage));
+      return null;
+    }
+    if (goldAmount < price) {
+      errorMessage = 'You don\'t have enough money';
+      dispatch(upgradeFailed(errorMessage));
+      return null;
+    }
+    return dispatch(upgradeBuildingAsync(id));
+  }
+
+  return (
+    <button type="button" className="upgrade-button" onClick={handleClick}>
+      <div className="upgrade-icon">
+        <img src={upgradeIcon} alt="upgrade-icon" />
+      </div>
+      <div className="upgrade-details">
+        <p>
+          Upgrade to level
+          {level + 1}
+        </p>
+        <p>
+          {price}
+          <img src={coinIcon} alt="coin-icon" />
+          {` ${time}`}
+        </p>
+      </div>
+    </button>
+  );
+}
+
+UpgradeBuilding.propTypes = {
+  building: PropTypes.shape({
+    finished_at: PropTypes.string,
+    started_at: PropTypes.string,
+    type: PropTypes.string,
+    id: PropTypes.number,
+    hp: PropTypes.number,
+    level: PropTypes.number,
+  }).isRequired,
+};
+
+const mapStateToProps = (state) => ({
+  resources: state.resources,
+});
+
+export default connect(mapStateToProps)(UpgradeBuilding);

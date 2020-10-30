@@ -8,7 +8,6 @@ import { setBuildingsAsync } from '../../actions/buildingsActions';
 function KingdomBuildings(props) {
   const { buildings, errorMessage } = props;
   const dispatch = useDispatch();
-
   useEffect(() => {
     dispatch(setBuildingsAsync());
   }, [dispatch]);
@@ -26,7 +25,7 @@ function KingdomBuildings(props) {
 }
 
 const mapStateToProps = (state) => ({
-  buildings: state.buildings,
+  buildings: state.buildings.buildings,
   errorMessage: state.error.message,
 });
 
