@@ -1,14 +1,19 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
-  BrowserRouter as Route, Switch, useRouteMatch, useParams,
+  BrowserRouter as Route, Switch,
 } from 'react-router-dom';
+import { connect } from 'react-redux';
+import PropTypes from 'prop-types';
+import { setRulesAsync } from '../actions/rulesAction';
 import '../styles/Main.css';
 import ResourcesContainer from '../components/ResourcesContainer/ResourcesContainer';
 import KingdomBuildings from '../components/kingdomBuildings/KingdomBuildings';
+import BuildingDetails from '../components/BuildingDetails/BuildingDetails';
 
-function MainPage() {
-  const { path, url } = useRouteMatch();
-  const { buildingId } = useParams();
+function Main({ rules, getRules }) {
+  useEffect(() => {
+    getRules();
+  }, []);
 
   return (
     <div className="main-container">
@@ -17,16 +22,9 @@ function MainPage() {
 
       <div className="content-container">
         <Switch>
-          <Route path={`${path}/buildings`}>
-            <KingdomBuildings />
-          </Route>
-          <Route path={`${path}/buildings/:buildingId`}>
-            <h1>
-              Building info of
-              {buildingId}
-            </h1>
-          </Route>
-          <Route path={`${path}/troops`}>
+          <Route path="/kingdom/buildings" component={KingdomBuildings} />
+          <Route path="/kingdom/buildings/:id" component={BuildingDetails} />
+          <Route path="/kingdom/troops">
             <h1>
               Troops
             </h1>
@@ -40,4 +38,17 @@ function MainPage() {
   );
 }
 
-export default MainPage;
+Main.propTypes = {
+  rules: PropTypes.instanceOf(PropTypes.object).isRequired,
+  getRules: PropTypes.func.isRequired,
+};
+
+const mapStateToProps = ({ rules }) => ({
+  rules: rules.rules,
+});
+
+const mapDispatchToProps = (dispatch) => ({
+  getRules: () => dispatch(setRulesAsync()),
+});
+
+export default connect(mapStateToProps, mapDispatchToProps)(Main);

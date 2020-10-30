@@ -5,8 +5,8 @@ import Header from './components/Header/Header';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import NotImplemented from './pages/NotImplemented';
-import MainPage from './pages/Main';
-import Settings from './components/settings/Settings';
+import Main from './pages/Main';
+// import Settings from './components/settings/Settings';
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(localStorage.getItem('token'));
@@ -22,8 +22,8 @@ function App() {
         <Switch>
           <Route exact path="/login" component={Login} />
           <Route exact path="/register" component={Register} />
-          <Route exact path="/settings" component={Settings} />
-          <Route path={['/', '/kingdom']} component={MainPage} />
+          {/* <Route exact path="/settings" component={Settings} /> */}
+          <Route path="/kingdom" component={Main} />
           <Route path="/">
             <NotImplemented isLoggedIn={isLoggedIn} loggingOut={loggingOut} />
           </Route>
