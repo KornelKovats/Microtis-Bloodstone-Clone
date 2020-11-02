@@ -51,7 +51,7 @@ function UpgradeBuilding({ building }) {
       <div className="upgrade-details">
         <p>
           Upgrade to level
-          {level + 1}
+          {` ${level + 1}`}
         </p>
         <p>
           {price}
