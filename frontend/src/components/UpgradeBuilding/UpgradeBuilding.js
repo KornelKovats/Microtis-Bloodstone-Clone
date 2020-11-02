@@ -11,7 +11,7 @@ const coinIcon = require('../../assets/icons/coin.png');
 function UpgradeBuilding({ building }) {
   console.log(building);
   const {
-    finished_at ,
+    finishedAt,
     type,
     id,
     level,
@@ -58,10 +58,9 @@ function UpgradeBuilding({ building }) {
   const time = new Date(rules[type].time * 1000).toISOString().substr(15, 4);
   let errorMessage = '';
 
-  function handleClick(e) {
-    console.log(e.target);
+  function handleClick() {
     errorMessage = '';
-    const previousUpgradeTime = new Date(finished_at).getTime();
+    const previousUpgradeTime = new Date(finishedAt).getTime();
     const currentTime = new Date().getTime();
     if (previousUpgradeTime > currentTime) {
       errorMessage = 'Your previous upgrade hasn\'t finished yet.';
@@ -98,8 +97,8 @@ function UpgradeBuilding({ building }) {
 
 UpgradeBuilding.propTypes = {
   building: PropTypes.shape({
-    finished_at: PropTypes.string,
-    started_at: PropTypes.string,
+    finishedAt: PropTypes.string,
+    startedAt: PropTypes.string,
     type: PropTypes.string,
     id: PropTypes.number,
     hp: PropTypes.number,

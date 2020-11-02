@@ -95,9 +95,11 @@ export default function BuildingDetails(props) {
               </div>
             )
             : null}
-          {upgradeError ? <p className="upgrade-error-message">{upgradeError}</p> : 
-          <p>UpgradeError</p>}
-          <UpgradeBuilding building={building} />
+          {upgradeError ? <p className="upgrade-error-message" style={{ color: 'red' }}>{upgradeError}</p>
+            : null}
+          <div className="upgrade-building-container">
+            <UpgradeBuilding building={building} />
+          </div>
         </div>
       ) : null}
     </div>

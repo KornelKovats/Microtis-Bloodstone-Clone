@@ -3,7 +3,7 @@ import { db } from '../data/connection';
 export const buildingsRepo = {
 
   async getBuildings(kingdomId) {
-    const buildingsQuery = 'SELECT id, type, level, hp, started_at, finished_at FROM buildings WHERE kingdom_id=?';
+    const buildingsQuery = 'SELECT id, type, level, hp, started_at AS startedAt, finished_at AS finishedAt FROM buildings WHERE kingdom_id=?';
     const queryData = await db.query(buildingsQuery, [kingdomId]);
     return queryData.results;
   },
@@ -23,7 +23,7 @@ export const buildingsRepo = {
   },
 
   async getNewBuilding(kingdomId) {
-    const getNewBuildingQuery = 'SELECT id, type, level, hp, UNIX_TIMESTAMP(started_at) AS started_at, UNIX_TIMESTAMP(finished_at) AS finished_at FROM buildings WHERE id=LAST_INSERT_ID() AND kingdom_id=?;';
+    const getNewBuildingQuery = 'SELECT id, type, level, hp, UNIX_TIMESTAMP(started_at) AS startedAt, UNIX_TIMESTAMP(finished_at) AS finishedAt FROM buildings WHERE id=LAST_INSERT_ID() AND kingdom_id=?;';
     const newBuildingData = await db.query(getNewBuildingQuery, [kingdomId]);
     return newBuildingData.results;
   },
@@ -31,7 +31,7 @@ export const buildingsRepo = {
   async addNewBuilding(type, kingdomId) {
     const sqlBuyBuilding = 'UPDATE resources SET amount = amount - 100 WHERE type = \'gold\' AND kingdom_id = ?;';
     const addBuildingQuery = 'INSERT INTO buildings (type, kingdom_id, finished_at) VALUES (?, ?, TIMESTAMPADD(MINUTE, 1, CURRENT_TIMESTAMP));';
-    const getNewBuildingQuery = 'SELECT id, type, level, hp, UNIX_TIMESTAMP(started_at) AS started_at, UNIX_TIMESTAMP(finished_at) AS finished_at FROM buildings WHERE id=LAST_INSERT_ID() AND kingdom_id=?;';
+    const getNewBuildingQuery = 'SELECT id, type, level, hp, UNIX_TIMESTAMP(started_at) AS startedAt, UNIX_TIMESTAMP(finished_at) AS finishedAt FROM buildings WHERE id=LAST_INSERT_ID() AND kingdom_id=?;';
 
     const connection = await db.connection();
 

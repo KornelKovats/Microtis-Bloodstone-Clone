@@ -1,10 +1,10 @@
 .upgrade-button {
-  margin: 20px auto;
-  padding: 10px;
-  height: 100px;
+  position: static;
+  margin: auto;
+  height: 100%;
   display: grid;
-  grid-template-columns: 1fr 5fr;
-  width: 350px;
+  grid-template-columns: 1fr 2fr;
+  width: 50%;
   background-color: rgb(16,150,139);
   color: white;
   border-radius: 20px;
@@ -21,18 +21,31 @@
   user-select: none;
 }
 .upgrade-icon {
-  max-height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  grid-column: 1 / 2;
+  height: 100%;
 }
 .upgrade-icon img {
-  max-height: 100px;
+  width: 70%;
 }
 
 .upgrade-details {
+  grid-column: 2 / 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
   justify-self: center;
   align-self: center;
   text-align: left;
+  height: 80%;
+  width: 90%;
 }
 
 .upgrade-details p {
-  margin: 3px;
+  text-align: left;
+  font-size: 1.5em;
+  color: white;
+  margin: 0;
 }

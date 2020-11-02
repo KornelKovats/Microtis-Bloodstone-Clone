@@ -1,5 +1,5 @@
 import fetchDataGeneral from '../utilities/generalFetch';
-import setErrorMessage from './errorActions';
+import { setErrorMessage } from './errorActions';
 
 export const setRules = (rules) => ({
   type: 'SET_RULES',
