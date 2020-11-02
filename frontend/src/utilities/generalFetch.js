@@ -24,6 +24,9 @@ const fetchDataGeneral = async (endpoint, method, data = undefined) => {
   }
 
   const jsonData = await fetchedData.json();
+  if (fetchedData.status !== 200) {
+    throw new Error(fetchedData.message);
+  }
   return jsonData;
 };
 

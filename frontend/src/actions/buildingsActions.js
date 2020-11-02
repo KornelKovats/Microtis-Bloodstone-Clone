@@ -1,5 +1,5 @@
 import fetchDataGeneral from '../utilities/generalFetch';
-import { buildingsError } from './errorActions';
+import { setBuildingsError } from './errorActions';
 
 export function setBuildingsAsync() {
   return ((dispatch) => {
@@ -8,7 +8,7 @@ export function setBuildingsAsync() {
       .then((results) => {
         dispatch({ type: 'SET_BUILDINGS', payload: results.buildings });
       })
-      .catch((err) => dispatch(buildingsError(err.message)));
+      .catch((err) => dispatch(setBuildingsError(err.message)));
   });
 }
 
@@ -17,12 +17,7 @@ export function selectBuildingAsync(buildingId) {
     const endpoint = `/kingdom/buildings/${buildingId}`;
     dispatch({ type: 'BUILDINGS_LOADING' });
     fetchDataGeneral(endpoint, 'GET')
-      .then((result) => {
-        if (result.message) {
-          dispatch(buildingsError(result.message));
-        }
-        dispatch({ type: 'SELECT_BUILDING', payload: result });
-      })
-      .catch((err) => dispatch(buildingsError(err.message)));
+      .then((result) => dispatch({ type: 'SELECT_BUILDING', payload: result }))
+      .catch((err) => dispatch(setBuildingsError(err.message)));
   };
 }

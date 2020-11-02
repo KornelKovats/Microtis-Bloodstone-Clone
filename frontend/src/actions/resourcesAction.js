@@ -1,4 +1,5 @@
 import fetchDataGeneral from '../utilities/generalFetch';
+import { setResourceError } from './errorActions';
 
 export const setRecourcesAction = (resourcesArray) => ({
   type: 'SET_RESOURCES',
@@ -19,7 +20,7 @@ export const getResourcesFetch = () => {
       const result = await fetchDataGeneral(endpoint, method);
       return dispatch(setRecourcesAction(result.resources));
     } catch (error) {
-      return dispatch(setErrorMessageAction('Can\'t load resources. Please refresh the page!'));
+      return dispatch(setResourceError('Can\'t load resources. Please refresh the page!'));
     }
   };
 };

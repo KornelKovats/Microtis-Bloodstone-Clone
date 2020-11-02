@@ -1,5 +1,5 @@
 import fetchDataGeneral from '../utilities/generalFetch';
-import { upgradeFailed } from './errorActions';
+import { setUpgradeError } from './errorActions';
 
 export const upgradeLoading = () => ({ type: 'UPGRADE_LOADING' });
 
@@ -11,14 +11,8 @@ const upgradeBuildingAsync = (buildingId) => (dispatch) => {
   const method = 'PUT';
 
   fetchDataGeneral(endpoint, method)
-    .then((result) => {
-      console.log(result);
-      if (result.message) {
-        return dispatch(upgradeFailed(result.message));
-      }
-      return dispatch(upgradeBuilding(result));
-    })
-    .catch((err) => dispatch(upgradeFailed(err.message)));
+    .then((result) => dispatch(upgradeBuilding(result)))
+    .catch((err) => dispatch(setUpgradeError(err.message)));
 };
 
 export default upgradeBuildingAsync;

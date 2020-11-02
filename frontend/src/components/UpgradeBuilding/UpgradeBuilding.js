@@ -2,14 +2,13 @@ import React from 'react';
 import { connect, useDispatch, useSelector } from 'react-redux';
 import PropTypes from 'prop-types';
 import upgradeBuildingAsync from '../../actions/upgradeBuildingActions';
-import { upgradeFailed } from '../../actions/errorActions';
+import { setUpgradeError } from '../../actions/errorActions';
 import './UpgradeBuilding.css';
 
 const upgradeIcon = require('../../assets/icons/upgrade.png');
 const coinIcon = require('../../assets/icons/coin.png');
 
 function UpgradeBuilding({ building }) {
-  console.log(building);
   const {
     finishedAt,
     type,
@@ -64,12 +63,12 @@ function UpgradeBuilding({ building }) {
     const currentTime = new Date().getTime();
     if (previousUpgradeTime > currentTime) {
       errorMessage = 'Your previous upgrade hasn\'t finished yet.';
-      dispatch(upgradeFailed(errorMessage));
+      dispatch(setUpgradeError(errorMessage));
       return null;
     }
     if (goldAmount < price) {
       errorMessage = 'You don\'t have enough money';
-      dispatch(upgradeFailed(errorMessage));
+      dispatch(setUpgradeError(errorMessage));
       return null;
     }
     return dispatch(upgradeBuildingAsync(id));

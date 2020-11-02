@@ -1,6 +1,8 @@
 const initialState = {
   upgradeError: '',
   buildingsError: '',
+  resourceError: '',
+  rulesError: '',
   message: '',
 };
 
@@ -16,7 +18,7 @@ export default function errorReducer(state = initialState, action) {
         ...state,
         buildingsError: action.payload,
       };
-    case 'UPGRADE_FAILED':
+    case 'UPGRADE_ERROR':
       return {
         ...state,
         upgradeError: action.payload,
@@ -35,6 +37,26 @@ export default function errorReducer(state = initialState, action) {
       return {
         ...state,
         upgradeError: '',
+      };
+    case 'RESOURCE_ERROR':
+      return {
+        ...state,
+        resourceError: action.payload,
+      };
+    case 'SET_RESOURCES':
+      return {
+        ...state,
+        resourceError: '',
+      };
+    case 'RULES_ERROR':
+      return {
+        ...state,
+        rulesError: action.payload,
+      };
+    case 'SET_RULES':
+      return {
+        ...state,
+        rulesError: '',
       };
     default:
       return state;
