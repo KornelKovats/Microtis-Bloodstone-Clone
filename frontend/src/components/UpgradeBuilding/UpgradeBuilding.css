@@ -4,7 +4,7 @@
   height: 100%;
   display: grid;
   grid-template-columns: 1fr 2fr;
-  width: 50%;
+  width: 100%;
   background-color: rgb(16,150,139);
   color: white;
   border-radius: 20px;

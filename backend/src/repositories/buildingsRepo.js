@@ -10,7 +10,7 @@ export const buildingsRepo = {
 
   async getSingleBuilding(buildingId) {
     try {
-      const sql = 'SELECT * FROM buildings WHERE id = ?';
+      const sql = 'SELECT id, type, level, hp, started_at AS startedAt, finished_at AS finishedAt, kingdom_id AS kingdomId FROM buildings WHERE id = ?';
       return await db.query(sql, buildingId);
     } catch (err) {
       throw { status: 500, message: 'Internal server error' };

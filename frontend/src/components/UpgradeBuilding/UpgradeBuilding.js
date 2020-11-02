@@ -2,6 +2,7 @@ import React from 'react';
 import { connect, useDispatch, useSelector } from 'react-redux';
 import PropTypes from 'prop-types';
 import upgradeBuildingAsync from '../../actions/upgradeBuildingActions';
+import { getResourcesFetch } from '../../actions/resourcesAction';
 import { setUpgradeError } from '../../actions/errorActions';
 import './UpgradeBuilding.css';
 
@@ -15,7 +16,6 @@ function UpgradeBuilding({ building }) {
     id,
     level,
   } = building;
-
   const resources = useSelector((state) => state.resources);
   const rules = {
     townhall: {
@@ -57,7 +57,7 @@ function UpgradeBuilding({ building }) {
   const time = new Date(rules[type].time * 1000).toISOString().substr(15, 4);
   let errorMessage = '';
 
-  function handleClick() {
+  async function handleClick() {
     errorMessage = '';
     const previousUpgradeTime = new Date(finishedAt).getTime();
     const currentTime = new Date().getTime();
@@ -71,7 +71,9 @@ function UpgradeBuilding({ building }) {
       dispatch(setUpgradeError(errorMessage));
       return null;
     }
-    return dispatch(upgradeBuildingAsync(id));
+    dispatch(upgradeBuildingAsync(id));
+    dispatch(getResourcesFetch());
+    return null;
   }
 
   return (
