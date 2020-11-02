@@ -17,40 +17,7 @@ function UpgradeBuilding({ building }) {
     level,
   } = building;
   const resources = useSelector((state) => state.resources);
-  const rules = {
-    townhall: {
-      maxLevel: 10,
-      storageLimit: 20,
-      price: 200,
-      time: 60,
-      hp: 200,
-    },
-    farm: {
-      price: 100,
-      time: 60,
-      generation: 5,
-      hp: 100,
-    },
-    mine: {
-      price: 100,
-      time: 60,
-      generation: 5,
-      hp: 100,
-    },
-    academy: {
-      price: 100,
-      time: 60,
-      hp: 150,
-    },
-    troops: {
-      price: 25,
-      time: 30,
-      food: -5,
-      hp: 20,
-      attack: 10,
-      defense: 5,
-    },
-  };
+  const rules = useSelector((state) => state.rules.rules.upgrade);
   const { price } = rules[type];
   const { goldAmount } = resources;
   const dispatch = useDispatch();
