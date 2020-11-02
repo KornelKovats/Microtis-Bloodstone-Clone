@@ -23,7 +23,7 @@ it('renders with data', () => {
   const props = {
     match: {
       params: {
-        id: "1",
+        id: '1',
       },
     },
   };
@@ -77,7 +77,7 @@ it('displays errormessage if found in state', () => {
   const props = {
     match: {
       params: {
-        id: "1",
+        id: '1',
       },
     },
   };
