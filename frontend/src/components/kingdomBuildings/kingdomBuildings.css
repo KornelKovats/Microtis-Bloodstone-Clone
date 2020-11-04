@@ -8,3 +8,8 @@
 .add-buttons-container {
   display: flex;
 }
+@media screen and (max-width: 767px) {
+  .add-buttons-container {
+    margin: 0 auto;
+  }
+}

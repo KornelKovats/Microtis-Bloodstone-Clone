@@ -17,3 +17,19 @@ p {
   font-weight: bold;
   letter-spacing: 3px;
 }
+
+@media screen and (min-width: 768px) and (max-width: 1024px)  {
+
+  .resources-container > div:first-of-type {
+    flex-direction: row;
+    flex-grow: 1;
+  }
+}
+
+@media screen and (max-width: 767px) {
+
+  .resources-container > div:first-of-type {
+    flex-direction: row;
+    flex-grow: 1;
+  }
+}

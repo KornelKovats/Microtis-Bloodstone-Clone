@@ -35,7 +35,9 @@ function Main(props) {
         </Switch>
       </div>
 
-      <div className="construction-log-container" />
+      <div className="construction-log-container">
+        <p>Construction Log</p>
+      </div>
 
     </div>
   );

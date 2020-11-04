@@ -5,12 +5,13 @@
 
 .main-container {
   width: 90%;
+  min-width: 1200px;
   height: calc(100vh - 8vh - 60px);
   margin: 0 auto;
   padding: 4vh;
   display: grid;
-  gap: 2vh 5vh;
-  grid-template-columns: repeat(10, 1fr);
+  gap: 2vh 4vh;
+  grid-template-columns: repeat(5, 1fr) repeat(2, 100px) repeat(3, 1fr);
   grid-template-rows: repeat(12, calc((100vh - 30vh - 60px) / 12));
 }
 
@@ -27,6 +28,7 @@
 .content-container {
   background-color: rgba(255, 255, 255, .8);
   grid-area: 4 / 1 / 13 / 8;
+  height: 100%;
   overflow-y: scroll;
   overflow-x: hidden;
 }
@@ -41,6 +43,7 @@
 
 .content-container > div:first-of-type {
   padding: 1.2vw;
+  max-height: 100%;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-start;
@@ -49,4 +52,41 @@
 .construction-log-container {
   background-color: rgba(255, 255, 255, .8);
   grid-area: 1 / 8 / 13 / 11;
+}
+
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  .main-container {
+    min-width: 90%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 4vh 0;
+  }
+
+  .resources-container {
+    height: 100px;
+  }
+
+  .content-container {
+    height: 100%;
+  }
+
+}
+
+@media screen and (max-width: 767px) {
+  .main-container {
+    min-width: 90%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 4vh 0;
+  }
+
+  .resources-container {
+    height: 70px;
+  }
+
+  .content-container {
+    height: 100%;
+  }
 }
