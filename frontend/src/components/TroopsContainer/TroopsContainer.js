@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { connect, useDispatch } from 'react-redux';
 import Troops from '../Troops/Troops';
-import { setTroopsAsync } from '../../actions/troopsAction';
+import { setTroopsAsync } from '../../actions/troopsActions';
 import troopImage from '../../assets/icons/TroopsPage.png';
 import sword from '../../assets/icons/attack1.png';
 import shield from '../../assets/icons/defence1.png';
