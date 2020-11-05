@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import troopImage from '../../assets/icons/TroopsPage.png';
 
 function Troops(props) {
@@ -16,5 +17,10 @@ function Troops(props) {
     </div>
   );
 }
+
+Troops.propTypes = {
+  level: PropTypes.string.isRequired,
+  count: PropTypes.number.isRequired,
+};
 
 export default Troops;

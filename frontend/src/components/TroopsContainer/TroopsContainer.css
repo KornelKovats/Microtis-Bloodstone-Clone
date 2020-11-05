@@ -29,13 +29,13 @@
     line-height: 50px;
     border-radius: 10px;
     display: flex;
-    justify-content: start;
+    justify-content: flex-start;
     align-content: center;
 }
 
 .troops-list {
     display: flex;
-    justify-content: start;
+    justify-content: flex-start;
     align-content: center;
     margin: auto;
 }

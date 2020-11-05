@@ -69,10 +69,9 @@ function TroopsContainer(props) {
       </div>
       <div className="troops">
         {setTroopsError ? <h2>{setTroopsError}</h2> : null}
-        {troopLevels.length > 0 && Object.entries(troopCount).map((level) => (
-          <Troops key={level[0]} level={level[0]} count={level[1]} />
+        {troopLevels.length > 0 && Object.entries(troopCount).map((troop) => (
+          <Troops key={troop[0]} level={troop[0]} count={troop[1]} />
         ))}
-        {/* {troops.length && troops.map((troop) => <Troops key={troop.id} troop={troop} />)} */}
       </div>
     </div>
   );
