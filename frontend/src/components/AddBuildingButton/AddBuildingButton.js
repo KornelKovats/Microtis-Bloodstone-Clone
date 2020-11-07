@@ -17,7 +17,7 @@ function AddBuildingButton(props) {
       <p>
         {'Add '}
         <br />
-        {` ${type}`}
+        {`${type}`}
       </p>
     </div>
   );
