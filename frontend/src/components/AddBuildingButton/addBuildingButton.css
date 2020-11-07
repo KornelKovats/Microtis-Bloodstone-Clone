@@ -52,6 +52,21 @@ p {
   color: #727374;
 }
 
+.add-building-error-message {
+  display: block;
+  height: 30px;
+  line-height: 30px;
+  justify-self: center;
+  align-self: center;
+}
+
+.add-building-error-message h2 {
+  font-size: 1em;
+  color: red;
+  text-align: center;
+  font-weight: normal;
+}
+
 @media screen and (min-width: 768px) and (max-width: 1024px) {
   .add-building-button {
     width: 127px;

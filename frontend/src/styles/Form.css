@@ -74,3 +74,22 @@
   justify-content: space-between;
   align-items: center;
 }
+
+
+@media screen and (max-width: 767px) {
+  .user-form {
+    position: relative;
+    width: 80%;
+    margin: 5% auto;
+  }
+
+  .user-form input {
+    font-size: 1.2em;
+    height: 30px;
+    margin: 20px 20px 5px 20px;
+    width: 90%;
+    background: none;
+    border: none;
+    border-bottom: 2px solid rgb(123,177,80);
+  }
+}

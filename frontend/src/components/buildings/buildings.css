@@ -87,12 +87,11 @@ p {
 
 @media screen and (max-width: 767px) {
   .building {
-    width: 120px;
-    margin: 0 auto .8vw auto;
+    width: 90px;
   }
 
   .mine, .farm, .academy, .townhall {
-    width: 100px;
-    height: 100px;
+    width: 80px;
+    height: 80px;
   }
 }

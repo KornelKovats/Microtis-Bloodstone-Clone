@@ -16,11 +16,15 @@
   column-gap: 20px;
 }
 
-.headerMain {
+.headerMain, .header-tribes {
   position: fixed;
   left: 10px;
   font-size: calc(12px + 2vmin);
   color: white;
+}
+
+.header-tribes {
+  margin: auto 0;
 }
 
 .link {

@@ -8,6 +8,12 @@
   flex-direction: column;
 }
 
+.details-container > div:nth-of-type(2) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .building-image {
   width: 160px;
   margin: .3vw;
@@ -15,7 +21,7 @@
 
 .image-div h2 {
   color: #727374;
-  font-size: 1.1em;
+  font-size: 1em;
   letter-spacing: 2px;
   margin-top: .5vw;
 }
@@ -27,15 +33,15 @@
 
 .building-description p {
   text-align: left;
-  font-size: 1.2em;
+  font-size: 1.1em;
   line-height: 1.3em;
   margin-left: 2vw;
-  margin-bottom: .9vw;
+  margin-bottom: .5vw;
   color: black;
   letter-spacing: .12em;
 }
 
-.building-description>p img {
+.building-description > p img {
   height: 1em;
 }
 
@@ -67,76 +73,11 @@
   text-align: center;
 }
 .upgrade-building-container {
-  grid-row: 3 / 4;
-  grid-column: 2 / 6;
-  height: 120px;
-  width: 380px;
   justify-self: center;
 }
 .add-troop-container {
-  margin-top: 40px;
-  grid-row: 5 / 6;
-  grid-column: 2 / 6;
-  height: 160px;
-  width: 380px;
+  margin-top: 5px;
   justify-self: center;
-}
-.addTroop-button {
-  margin: 1.5vw auto;
-  padding: 10px 13px;
-  width: 300px;
-  height: 75px;
-  min-width: 240px;
-  min-height: 60px;
-  display: flex;
-  align-content: center;
-  justify-content: flex-start;
-  align-items: center;
-  background-color: #3cb878;
-  color: white;
-  border-radius: 20px;
-  box-shadow: 0px 5px 5px #999;
-}
-
-.addTroop-button:hover {
-  background-color:   #47d68c;
-}
-
-.addTroop-button:active {
-  box-shadow: 0px 3px #666;
-  transform: translateY(2px);
-}
-
-.addTroop-button * {
-  user-select: none;
-}
-
-.troop-icon {
-  height: 90%;
-  border: white solid .5px;
-  border-radius: 50%;
-}
-
-.addTroop-details {
-  text-align: left;
-  width: 90%;
-  margin-left: 1.1vw;
-}
-
-.addTroop-details p {
-  margin: .3vw auto;
-  font-size: 1em;
-  color: white;
-  width: 100%;
-}
-
-.addTroop-details > p:nth-of-type(2) {
-  font-weight: lighter;
-}
-
-.addTroop-details img {
-  width: 8%;
-  height: 8%;
 }
 
 @media screen and (min-width: 768px) and (max-width: 1024px) {
@@ -167,7 +108,7 @@
   }
 
   .building-image {
-    width: 70px;
+    width: 90px;
     margin: 1vw;
   }
 
@@ -179,40 +120,15 @@
     margin-bottom: -10px
   }
 
+
   .building-description {
-    margin-bottom: 4vw;
+    margin-top: .5vw;
+    margin-bottom: .5vw;
   }
 
   .building-description p {
     font-size: .8em;
     margin-bottom: 1.4vw;
-  }
-
-  .addTroop-button {
-    width: 180px;
-    height: 45px;
-    min-width: 100px;
-    min-height: 25px;
-    border-radius: 10px;
-  }
-  
-  .addTroop-details {
-    margin-left: 2.5vw;
-  }
-  
-  .addTroop-details p {
-    font-size: .8em;
-    line-height: 1.3em;
-  }
-  
-  
-  .addTroop-details img {
-    width: 10%;
-    height: 10%;
-  }
-
-  .troop-icon {
-    height: 100%;
   }
 
 }

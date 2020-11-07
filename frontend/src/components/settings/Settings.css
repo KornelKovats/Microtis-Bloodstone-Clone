@@ -10,7 +10,6 @@
   flex-flow: column;
   justify-content: left;
   align-items: flex-start;
-  
   padding-top: 20px;
   padding-bottom: 100px;
   position: relative;
@@ -19,9 +18,11 @@
   margin: auto;
   background-color: rgba(173, 173, 173, 0.9);
 }
+
 .submit-container h2 {
   margin: 20px;
 }
+
 .kingdom-input {
   font-size: 1.2em;
   height: 30px;
@@ -31,6 +32,7 @@
   border: none;
   border-bottom: 2px solid rgb(104, 104, 104);
 }
+
 .kingdom-input:focus {
   font-size: 1.2em;
   height: 30px;
@@ -40,13 +42,16 @@
   border: none;
   border-bottom: 2px solid rgb(184, 184, 184);
 }
+
 .kingdom-input:focus::-webkit-input-placeholder {
   color: rgb(184, 184, 184);
 }
+
 .submit-button {
   width: 150px;
   color: white;
   background-color: rgb(42, 99, 255);
+  margin-left: 20px;
 }
 
 .submit-button:hover {
@@ -54,6 +59,7 @@
   background-color: rgb(117, 117, 117);
   width: 150px;
 }
+
 .error-message {
   color: rgb(221,67,48);
   font-weight: bold;
@@ -64,4 +70,20 @@
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
+}
+
+@media screen and (max-width: 767px) {
+  .settings-container {
+    margin: 0;
+    margin-top: 6vw;
+  }
+
+  .submit-container {
+    width: 90%;
+  }
+
+  .kingdom-input {
+    width: 75%;
+    margin: 20px auto 5px 20px;
+  }
 }
