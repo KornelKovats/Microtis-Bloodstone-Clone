@@ -16,40 +16,26 @@ beforeAll(() => {
   shuffleArray.shuffle = jest.fn((array) => array);
 });
 
-test('checkBattleResult returns TIE if equal power', () => {
+test('checkBattleOutcome returns TIE if equal power', () => {
   const expected = 'TIE';
-  const actual = battleService.checkBattleResult(5, 5);
+  const actual = battleService.checkBattleOutcome(5, 5);
   expect(actual).toEqual(expected);
 });
 
-test('checkBattleResult returns VICTORY if user has higher power', () => {
+test('checkBattleOutcome returns VICTORY if user has higher power', () => {
   const expected = 'VICTORY';
-  const actual = battleService.checkBattleResult(5, 2);
+  const actual = battleService.checkBattleOutcome(5, 2);
   expect(actual).toEqual(expected);
 });
 
-test('checkBattleResult returns DEFEAT if enemy has higher power', () => {
+test('checkBattleOutcome returns DEFEAT if enemy has higher power', () => {
   const expected = 'DEFEAT';
-  const actual = battleService.checkBattleResult(2, 5);
+  const actual = battleService.checkBattleOutcome(2, 5);
   expect(actual).toEqual(expected);
 });
 
-test('calculateTroopCasualties returns object with casualties and injured troops', async () => {
-  const userPower = 40;
-  const enemyPower = 20;
-  const userTroops = [
-    {
-      id: 1,
-      hp: 10,
-      defence: 5,
-    },
-    {
-      id: 2,
-      hp: 10,
-      defence: 3,
-    },
-  ];
-  const enemyTroops = [
+test('calculateInjuries returns number of dead troops', async () => {
+  const troops = [
     {
       id: 3,
       hp: 10,
@@ -67,13 +53,104 @@ test('calculateTroopCasualties returns object with casualties and injured troops
       defence: 5,
     },
   ];
-  const actual = await battleService.calculateTroopCasualties(userTroops,
-    enemyTroops,
-    userPower,
-    enemyPower);
+  const result = await battleService.calculateInjuries(35, troops);
+  expect(result).toEqual(2);
+});
+
+test('calculateInjuries returns 0 if empty array', async () => {
+  const result = await battleService.calculateInjuries(20, []);
+  expect(result).toEqual(0);
+});
+
+test('calculateBattleResult returns object with casualties and victorystatus', async () => {
+  const userTroops = [
+    {
+      id: 1,
+      attack: 10,
+      hp: 10,
+      defence: 5,
+    },
+    {
+      id: 2,
+      attack: 20,
+      hp: 10,
+      defence: 3,
+    },
+  ];
+  const enemyTroops = [
+    {
+      id: 3,
+      attack: 10,
+      hp: 10,
+      defence: 5,
+
+    },
+    {
+      id: 4,
+      attack: 10,
+      hp: 10,
+      defence: 5,
+    },
+    {
+      id: 5,
+      attack: 5,
+      hp: 20,
+      defence: 5,
+    },
+  ];
+  const spyInjuries = jest.spyOn(battleService, 'calculateInjuries');
+  spyInjuries.mockReturnValueOnce(1);
+  spyInjuries.mockReturnValueOnce(2);
+
+  const actual = await battleService.calculateBattleResult(userTroops,
+    enemyTroops);
   expect(actual).toEqual({
+    message: 'VICTORY',
     userCasualties: 1,
     enemyCasualties: 2,
+  });
+});
+test('allocateBounty returns object with food and gold props', async () => {
+  const spyResources = jest.spyOn(resourceRepo, 'getResources');
+  spyResources.mockReturnValue({
+    results: [
+      {
+        type: 'food',
+        amount: 400,
+      },
+      {
+        type: 'gold',
+        amount: 400,
+      },
+    ],
+  });
+  const result = await battleService.allocateBounty(1, 2, 'VICTORY');
+
+  expect(result).toEqual({
+    food: 200,
+    gold: 200,
+  });
+});
+
+test('allocateBounty returns negative amounts if DEFEAT', async () => {
+  const spyResources = jest.spyOn(resourceRepo, 'getResources');
+  spyResources.mockReturnValue({
+    results: [
+      {
+        type: 'food',
+        amount: 400,
+      },
+      {
+        type: 'gold',
+        amount: 400,
+      },
+    ],
+  });
+  const result = await battleService.allocateBounty(1, 2, 'DEFEAT');
+
+  expect(result).toEqual({
+    food: -200,
+    gold: -200,
   });
 });
 
@@ -88,7 +165,7 @@ test('handleBuildingcasualties returns string with destroyed building level and 
   expect(actual).toEqual('Level 4 mine');
 });
 
-test('handleBuildingcasualties null if no mine, academy or farm found', async () => {
+test('handleBuildingcasualties returns none if no mine, academy or farm found', async () => {
   const buildings = [
     {
       type: 'townhall',
@@ -96,7 +173,7 @@ test('handleBuildingcasualties null if no mine, academy or farm found', async ()
     },
   ];
   const actual = await battleService.handleBuildingCasualties(1, buildings);
-  expect(actual).toEqual(null);
+  expect(actual).toEqual('none');
 });
 
 test('handleBattle returns object with battle results', async () => {
@@ -175,7 +252,10 @@ test('handleBattle returns object with battle results', async () => {
     ],
   });
   const spyAllocateBounty = jest.spyOn(battleService, 'allocateBounty');
-  spyAllocateBounty.mockReturnValue(null);
+  spyAllocateBounty.mockReturnValue({
+    gold: 250,
+    food: 250,
+  });
   const actual = await battleService.handleBattle(1, 2);
   expect(actual).toEqual({
     stat: {

@@ -5,7 +5,8 @@ import { shuffle } from '../utils/shuffleArray';
 import { rules } from '../utils/rules';
 
 export const battleService = {
-  checkBattleResult(userPower, enemyPower) {
+
+  checkBattleOutcome(userPower, enemyPower) {
     let result = '';
     if (userPower === enemyPower) {
       result = 'TIE';
@@ -19,56 +20,48 @@ export const battleService = {
     return result;
   },
 
-  async calculateTroopCasualties(userTroops, enemyTroops, userPower, enemyPower) {
-    shuffle(userTroops);
-    shuffle(enemyTroops);
-    const userCasualties = [];
-    const enemyCasualties = [];
-    let userInjuredTroop;
-    let enemyInjuredTroop;
-    let userAttack = userPower;
-    let enemyAttack = enemyPower;
-    userTroops.forEach((troop) => {
+  async calculateInjuries(attackPower, troops) {
+    const deadTroops = [];
+    let injuredTroop;
+    let totalAttack = attackPower;
+    shuffle(troops);
+    troops.forEach((troop) => {
       const totalDefense = troop.hp + troop.defence;
-      if (enemyAttack > 0) {
-        if (enemyAttack >= totalDefense) {
-          userCasualties.push(troop.id);
+      if (totalAttack > 0) {
+        if (totalAttack >= totalDefense) {
+          deadTroops.push(troop.id);
         } else {
-          troop.hp = enemyAttack < troop.defence ? troop.hp : troop.hp - (enemyAttack - troop.defence);
-          userInjuredTroop = troop;
+          troop.hp = totalAttack < troop.defence ? troop.hp : troop.hp - (totalAttack - troop.defence);
+          injuredTroop = troop;
         }
-        enemyAttack -= totalDefense;
+        totalAttack -= totalDefense;
       }
     });
-    enemyTroops.forEach((troop) => {
-      const totalDefense = troop.hp + troop.defence;
+    if (deadTroops.length > 0) {
+      await troopsRepo.removeTroops(deadTroops);
+    }
+    if (injuredTroop) {
+      await troopsRepo.injureTroop(injuredTroop);
+    }
+    return deadTroops.length;
+  },
 
-      if (userAttack > 0) {
-        if (userAttack >= totalDefense) {
-          enemyCasualties.push(troop.id);
-        } else {
-          troop.hp = userAttack < troop.defence ? troop.hp : troop.hp - (userAttack - troop.defence);
-          enemyInjuredTroop = troop;
-        }
-        userAttack -= totalDefense;
-      }
-    });
-
-    if (userCasualties.length > 0) {
-      await troopsRepo.removeTroops(userCasualties);
-    }
-    if (enemyCasualties.length > 0) {
-      await troopsRepo.removeTroops(enemyCasualties);
-    }
-    if (userInjuredTroop) {
-      await troopsRepo.injureTroop(userInjuredTroop);
-    }
-    if (enemyInjuredTroop) {
-      await troopsRepo.injureTroop(enemyInjuredTroop);
-    }
+  async calculateBattleResult(userTroops, enemyTroops) {
+    const userPower = userTroops.reduce((acc, troop) => {
+      acc += troop.attack;
+      return acc;
+    }, 0) || 0;
+    const enemyPower = enemyTroops.reduce((acc, troop) => {
+      acc += troop.attack;
+      return acc;
+    }, 0) || 0;
+    const result = this.checkBattleOutcome(userPower, enemyPower);
+    const userCasualties = await this.calculateInjuries(enemyPower, userTroops);
+    const enemyCasualties = await this.calculateInjuries(userPower, enemyTroops);
     return {
-      userCasualties: userCasualties.length,
-      enemyCasualties: enemyCasualties.length,
+      message: result,
+      userCasualties,
+      enemyCasualties,
     };
   },
   async handleBuildingCasualties(kingdomId, buildings) {
@@ -83,11 +76,30 @@ export const battleService = {
       await resourceRepo.updateResourceRate(kingdomId, resourceType, -generation);
       return `Level ${resourceBuildings[0].level} ${resourceBuildings[0].type}`;
     }
-    return null;
+    return 'none';
   },
-  async allocateBounty(winnerId, loserId, goldAmount, foodAmount) {
-    await resourceRepo.updateResourceAfterBattle(winnerId, goldAmount, foodAmount);
-    await resourceRepo.updateResourceAfterBattle(loserId, -goldAmount, -foodAmount);
+  async allocateBounty(userKingdomId, enemyKingdomId, battleResult) {
+    let winnerId = userKingdomId;
+    let loserId = enemyKingdomId;
+    if (battleResult === 'DEFEAT') {
+      winnerId = enemyKingdomId;
+      loserId = userKingdomId;
+    }
+    const resourcesQuery = await resourceRepo.getResources(loserId);
+    const foodBounty = resourcesQuery.results.filter((resource) => resource.type === 'food')[0].amount / 2;
+    const goldBounty = resourcesQuery.results.filter((resource) => resource.type === 'gold')[0].amount / 2;
+    await resourceRepo.updateResourceAfterBattle(winnerId, goldBounty, foodBounty);
+    await resourceRepo.updateResourceAfterBattle(loserId, -goldBounty, -foodBounty);
+    if (battleResult === 'DEFEAT') {
+      return {
+        food: -foodBounty,
+        gold: -goldBounty,
+      };
+    }
+    return {
+      food: foodBounty,
+      gold: goldBounty,
+    };
   },
   async handleBattle(userKingdomId, enemyKingdomId) {
     const resultMessage = {
@@ -109,12 +121,6 @@ export const battleService = {
     const enemyTroopsQuery = await troopsRepo.getTroops(enemyKingdomId);
     const userBuildingsQuery = await buildingsRepo.getBuildings(userKingdomId);
     const enemyBuildingsQuery = await buildingsRepo.getBuildings(enemyKingdomId);
-    const userResourcesQuery = await resourceRepo.getResources(userKingdomId);
-    const enemyResourcesQuery = await resourceRepo.getResources(enemyKingdomId);
-    const userGold = userResourcesQuery.results.filter((resource) => resource.type === 'gold')[0].amount;
-    const userFood = userResourcesQuery.results.filter((resource) => resource.type === 'food')[0].amount;
-    const enemyGold = enemyResourcesQuery.results.filter((resource) => resource.type === 'gold')[0].amount;
-    const enemyFood = enemyResourcesQuery.results.filter((resource) => resource.type === 'food')[0].amount;
     const userTroops = userTroopsQuery.filter((troop) => {
       const previousUpgradeTime = new Date(troop.finishedAt).getTime();
       const currentTime = new Date().getTime();
@@ -135,14 +141,6 @@ export const battleService = {
       const currentTime = new Date().getTime();
       return currentTime > previousUpgradeTime;
     });
-    const userPower = userTroops.reduce((acc, troop) => {
-      acc += troop.attack;
-      return acc;
-    }, 0) || 0;
-    const enemyPower = enemyTroops.reduce((acc, troop) => {
-      acc += troop.attack;
-      return acc;
-    }, 0) || 0;
     resultMessage.stat.enemy_troops = enemyTroops.length;
     resultMessage.stat.myKingdom_troops = userTroops.length;
     if (userTroops.length === 0) {
@@ -151,48 +149,31 @@ export const battleService = {
       };
     }
     if (enemyTroops.length > 0) {
-      const casualties = await this.calculateTroopCasualties(
-        userTroops,
-        enemyTroops,
-        userPower,
-        enemyPower,
-      );
+      const battleResults = await this.calculateBattleResult(userTroops, enemyTroops);
       const troopFoodConsumption = rules.build().troops.food;
-      if (casualties.userCasualties > 0) {
-        await resourceRepo.updateResourceRate(userKingdomId, 'food', -(troopFoodConsumption * casualties.userCasualties));
+      if (battleResults.userCasualties > 0) {
+        await resourceRepo.updateResourceRate(userKingdomId, 'food', -(troopFoodConsumption * battleResults.userCasualties));
       }
-      if (casualties.enemyCasualties > 0) {
-        await resourceRepo.updateResourceRate(enemyKingdomId, 'food', -(troopFoodConsumption * casualties.enemyCasualties));
+      if (battleResults.enemyCasualties > 0) {
+        await resourceRepo.updateResourceRate(enemyKingdomId, 'food', -(troopFoodConsumption * battleResults.enemyCasualties));
       }
-      resultMessage.stat.myKingdom_troops = userTroops.length - casualties.userCasualties;
-      resultMessage.stat.myKingdom_died_troops = casualties.userCasualties;
-      resultMessage.stat.enemy_troops = enemyTroops.length - casualties.enemyCasualties;
-      resultMessage.stat.enemy_died_troops = casualties.enemyCasualties;
+      resultMessage.stat.myKingdom_troops = userTroops.length - battleResults.userCasualties;
+      resultMessage.stat.myKingdom_died_troops = battleResults.userCasualties;
+      resultMessage.stat.enemy_troops = enemyTroops.length - battleResults.enemyCasualties;
+      resultMessage.stat.enemy_died_troops = battleResults.enemyCasualties;
+      resultMessage.stat.message = battleResults.message;
+    } else {
+      resultMessage.stat.message = 'VICTORY';
     }
-    const battleResult = this.checkBattleResult(userPower, enemyPower);
-    resultMessage.stat.message = battleResult;
-    if (battleResult === 'VICTORY') {
-      const buildingCasualty = await this.handleBuildingCasualties(enemyKingdomId, enemyBuildings);
-      if (buildingCasualty !== null) {
-        resultMessage.stat.enemy_buildings_lost = buildingCasualty;
-      }
-      const foodBounty = enemyFood / 2;
-      const goldBounty = enemyGold / 2;
-      resultMessage.stat.resourceChange.food = foodBounty;
-      resultMessage.stat.resourceChange.gold = goldBounty;
-      await this.allocateBounty(userKingdomId, enemyKingdomId, goldBounty, foodBounty);
+    if (resultMessage.stat.message === 'VICTORY') {
+      resultMessage.stat.enemy_buildings_lost = await this.handleBuildingCasualties(enemyKingdomId, enemyBuildings);
     }
-    if (battleResult === 'DEFEAT') {
-      const buildingCasualty = await this.handleBuildingCasualties(userKingdomId, userBuildings);
-      if (buildingCasualty !== null) {
-        resultMessage.stat.user_buildings_lost = buildingCasualty;
-      }
-      const foodBounty = userFood / 2;
-      const goldBounty = userGold / 2;
-      resultMessage.stat.resourceChange.food = -foodBounty;
-      resultMessage.stat.resourceChange.gold = -goldBounty;
-      await this.allocateBounty(enemyKingdomId, userKingdomId, goldBounty, foodBounty);
+    if (resultMessage.stat.message === 'DEFEAT') {
+      resultMessage.stat.user_buildings_lost = await this.handleBuildingCasualties(userKingdomId, userBuildings);
     }
+    const resourceBounty = await this.allocateBounty(userKingdomId, enemyKingdomId, resultMessage.stat.message);
+    resultMessage.stat.resourceChange.food = resourceBounty.food;
+    resultMessage.stat.resourceChange.gold = resourceBounty.gold;
     return resultMessage;
   },
 };
