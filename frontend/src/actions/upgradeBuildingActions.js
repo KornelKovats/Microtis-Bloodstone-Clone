@@ -1,6 +1,5 @@
 import fetchDataGeneral from '../utilities/generalFetch';
 import { setUpgradeError } from './errorActions';
-import { getResourcesFetch } from './resourcesAction';
 
 export const upgradeLoading = () => ({ type: 'UPGRADE_LOADING' });
 
@@ -13,7 +12,6 @@ const upgradeBuildingAsync = (buildingId) => async (dispatch) => {
 
   try {
     const result = await fetchDataGeneral(endpoint, method);
-    
     return dispatch(upgradeBuilding(result));
   } catch (err) {
     return dispatch(setUpgradeError(err.message));
