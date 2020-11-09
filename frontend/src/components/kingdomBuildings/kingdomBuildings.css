@@ -1,6 +1,6 @@
 .content-container > div:first-of-type {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
 }
 
 .buildings {

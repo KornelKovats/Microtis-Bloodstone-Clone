@@ -42,6 +42,13 @@ button {
   border: none;
 }
 
+.addmine:hover, .addfarm:hover, .addacademy:hover {
+  background-color: transparent;  
+}
+.addmine:active, .addfarm:active, .addacademy:active {
+  box-shadow: none;  
+}
+
 p::first-letter {
   text-transform: uppercase;
 }
@@ -54,10 +61,11 @@ p {
 
 .add-building-error-message {
   display: block;
-  height: 30px;
+  height: 1.1em;
   line-height: 30px;
+  margin-left: 10px;
   justify-self: center;
-  align-self: center;
+  align-self: flex-start;
 }
 
 .add-building-error-message h2 {
@@ -86,6 +94,10 @@ p {
   .addmine, .addfarm, .addacademy {
     width: 80px;
     height: 80px;
+  }
+  .add-building-error-message {
+    align-self: center;
+    margin-left: 0;
   }
 
 }

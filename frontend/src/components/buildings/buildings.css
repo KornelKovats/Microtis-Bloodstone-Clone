@@ -38,6 +38,14 @@
   border: none;
 }
 
+.academy:hover, .mine:hover, .farm:hover, .townhall:hover {
+  background-color: transparent;
+}
+
+.academy:active, .mine:active, .farm:active, .townhall:active {
+  background-color: transparent;
+}
+
 .building-buttons {
   margin: 9px auto;
   box-shadow: none;
