@@ -17,7 +17,7 @@ export default function buildingsReducer(state = initialState, action) {
         ...state,
         buildingsLoad: false,
       };
-      case 'UPGRADE_BUILDING':
+    case 'UPGRADE_BUILDING':
       return {
         ...state,
         upgradeLoad: false,
