@@ -1,8 +1,3 @@
-.content-container > div:first-of-type {
-  display: flex;
-  flex-direction: row;
-}
-
 .buildings {
   display: flex;
   width: inherit;

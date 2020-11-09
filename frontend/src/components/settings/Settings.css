@@ -16,7 +16,7 @@
   width: 70%;
   height: 350px;
   margin: auto;
-  background-color: rgba(173, 173, 173, 0.9);
+  background-color: rgba(255, 255, 255, 0.8);
 }
 
 .submit-container h2 {
@@ -50,8 +50,9 @@
 .submit-button {
   width: 150px;
   color: white;
-  background-color: rgb(42, 99, 255);
+  background-color: #3cb878;
   margin-left: 20px;
+  box-shadow: 0px 5px 5px #999;
 }
 
 .submit-button:hover {
@@ -60,16 +61,28 @@
   width: 150px;
 }
 
+.submit-button:active {
+  box-shadow: 0px 3px #666;
+  transform: translateY(2px);
+}
+
 .error-message {
-  color: rgb(221,67,48);
-  font-weight: bold;
+  
   width: 90%;
   margin: 0px 20px;
   height: 20px;
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
+}
+
+.error-message p {
+  margin: 0;
+  font-size: 1em;
+  color: rgb(221,67,48);
+  font-weight: lighter;
+  text-align: left;
 }
 
 @media screen and (max-width: 767px) {

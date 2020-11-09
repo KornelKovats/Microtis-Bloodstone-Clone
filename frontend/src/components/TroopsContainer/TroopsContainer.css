@@ -1,3 +1,7 @@
+.content-container > div:first-of-type {
+  flex-direction: row;
+}
+
 .troops-total {
   display: flex;
   flex-direction: column;

@@ -32,6 +32,13 @@
   overflow-x: hidden;
 }
 
+.content-container > div:first-of-type {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: initial;
+  max-width: 100%;
+}
+
 .content-container::-webkit-scrollbar {
   width: .6vw;
 }

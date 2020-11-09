@@ -44,6 +44,8 @@
 
 .academy:active, .mine:active, .farm:active, .townhall:active {
   background-color: transparent;
+  transform: translateY(0);
+  transform: translateX(0);
 }
 
 .building-buttons {
