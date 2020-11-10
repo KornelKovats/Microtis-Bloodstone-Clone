@@ -43,4 +43,13 @@ export const buildingsController = {
       next(err);
     }
   },
+
+  async getLeaderboard(req, res, next) {
+    try {
+      const buildingsLeadersResult = await buildingsService.getLeadersBuildings();
+      res.status(200).json({ leaderboard: buildingsLeadersResult });
+    } catch (error) {
+      next(error);
+    }
+  },
 };
