@@ -92,8 +92,7 @@ export const buildingsRepo = {
       JOIN buildings ON kingdoms.id = buildings.kingdom_id
       GROUP BY kingdomname
       ORDER BY SUM(level)
-      DESC
-      LIMIT 10;
+      DESC;
     `;
     const leadersResult = await db.query(leadersSql);
     return leadersResult.results;
