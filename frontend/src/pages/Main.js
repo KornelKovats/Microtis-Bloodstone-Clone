@@ -3,24 +3,29 @@ import { Route, Switch } from 'react-router-dom';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import { setRulesAsync } from '../actions/rulesAction';
+import { getBuildingsLeaderboardFetch } from '../actions/leaderboardActions';
 import '../styles/Main.css';
 import ResourcesContainer from '../components/ResourcesContainer/ResourcesContainer';
 import KingdomBuildings from '../components/kingdomBuildings/KingdomBuildings';
 import BuildingDetails from '../components/BuildingDetails/BuildingDetails';
 import Menu from '../components/Menu/Menu';
 import TroopsContainer from '../components/TroopsContainer/TroopsContainer';
+import LeaderboardBuildings from '../components/LeaderboardBuildings/LeaderboardBuildings';
 
 function Main(props) {
   const {
     getRules,
+    // getBuildingLeaderboard,
     location,
+    // leaderboardBuildings,
   } = props;
 
   const { pathname } = location;
 
   useEffect(() => {
     getRules();
-  }, [getRules]);
+    // getBuildingLeaderboard();
+  }, [getRules/* , getBuildingLeaderboard */]);
 
   const menuPlace = (path) => {
     if (path === '/kingdom' || path === '/kingdom/buildings') {
@@ -52,6 +57,8 @@ function Main(props) {
 
           <Route exact path="/kingdom/troops" component={TroopsContainer} />
 
+          <Route path="/kingdom/leaderboard" component={LeaderboardBuildings} />
+
         </Switch>
       </div>
 
@@ -65,15 +72,19 @@ function Main(props) {
 
 Main.propTypes = {
   getRules: PropTypes.func.isRequired,
+  // getBuildingLeaderboard: PropTypes.func.isRequired,
   location: PropTypes.objectOf(PropTypes.string).isRequired,
+  // leaderboardBuildings: PropTypes.arrayOf(PropTypes.object).isRequired,
 };
 
-const mapStateToProps = ({ rules }) => ({
+const mapStateToProps = ({ rules, leaderboard }) => ({
   rules: rules.rules,
+  leaderboardBuildings: leaderboard.leaderboardBuildings,
 });
 
 const mapDispatchToProps = (dispatch) => ({
   getRules: () => dispatch(setRulesAsync()),
+  getBuildingLeaderboard: () => dispatch(getBuildingsLeaderboardFetch()),
 });
 
 export default connect(mapStateToProps, mapDispatchToProps)(Main);

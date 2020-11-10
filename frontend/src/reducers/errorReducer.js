@@ -7,6 +7,7 @@ const initialState = {
   addTroopError: '',
   message: '',
   loginError: '',
+  leaderboardError: '',
 };
 
 export default function errorReducer(state = initialState, action) {
@@ -95,6 +96,16 @@ export default function errorReducer(state = initialState, action) {
       return {
         ...state,
         loginError: '',
+      };
+    case 'SET_LEADERBOARD_BUILDINGS':
+      return {
+        ...state,
+        leaderboardError: '',
+      };
+    case 'LEADERBOARD_ERROR':
+      return {
+        ...state,
+        leaderboardError: action.payload,
       };
     default:
       return state;
