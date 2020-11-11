@@ -15,17 +15,18 @@ import LeaderboardBuildings from '../components/LeaderboardBuildings/Leaderboard
 function Main(props) {
   const {
     getRules,
-    // getBuildingLeaderboard,
+    getBuildingLeaderboard,
     location,
-    // leaderboardBuildings,
+    leaderboardBuildings,
+    leaderboardError,
   } = props;
 
   const { pathname } = location;
 
   useEffect(() => {
     getRules();
-    // getBuildingLeaderboard();
-  }, [getRules/* , getBuildingLeaderboard */]);
+    getBuildingLeaderboard();
+  }, [getRules, getBuildingLeaderboard]);
 
   const menuPlace = (path) => {
     if (path === '/kingdom' || path === '/kingdom/buildings') {
@@ -57,7 +58,7 @@ function Main(props) {
 
           <Route exact path="/kingdom/troops" component={TroopsContainer} />
 
-          <Route path="/kingdom/leaderboard" component={LeaderboardBuildings} />
+          <Route path="/kingdom/leaderboard" component={() => <LeaderboardBuildings buildings={leaderboardBuildings} error={leaderboardError} />} />
 
         </Switch>
       </div>
@@ -72,14 +73,16 @@ function Main(props) {
 
 Main.propTypes = {
   getRules: PropTypes.func.isRequired,
-  // getBuildingLeaderboard: PropTypes.func.isRequired,
+  getBuildingLeaderboard: PropTypes.func.isRequired,
   location: PropTypes.objectOf(PropTypes.string).isRequired,
-  // leaderboardBuildings: PropTypes.arrayOf(PropTypes.object).isRequired,
+  leaderboardBuildings: PropTypes.arrayOf(PropTypes.object).isRequired,
+  leaderboardError: PropTypes.string.isRequired,
 };
 
-const mapStateToProps = ({ rules, leaderboard }) => ({
+const mapStateToProps = ({ rules, leaderboard, error }) => ({
   rules: rules.rules,
   leaderboardBuildings: leaderboard.leaderboardBuildings,
+  leaderboardError: error.leaderboardError,
 });
 
 const mapDispatchToProps = (dispatch) => ({
