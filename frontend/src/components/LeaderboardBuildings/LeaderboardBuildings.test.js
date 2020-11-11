@@ -46,7 +46,10 @@ it('compoenent loaded with error message', () => {
 
   act(() => {
     render(
-      <LeaderboardBuildings buildings={store.leaderboardBuildings} error={store.error} />, container,
+      <LeaderboardBuildings
+        buildings={store.leaderboardBuildings}
+        error={store.error}
+      />, container,
     );
   });
 
