@@ -8,6 +8,7 @@ import {
   Switch,
 } from 'react-router-dom';
 import { logoutAction, setSessionAction } from './actions/sessionAction';
+import NotImplemented from './pages/NotImplemented';
 import Header from './components/Header/Header';
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -45,6 +46,9 @@ function App() {
           <Route path="/kingdom/" component={Main} />
           <Route exact path="/">
             {tokenExists() ? <Redirect to="/kingdom" /> : <Redirect to="/login" />}
+          </Route>
+          <Route path="/">
+            <NotImplemented isLoggedIn={isAuthenticated} loggingOut={loggingOut} />
           </Route>
         </Switch>
       </div>
